@@ -22,14 +22,91 @@ def showMainMenu(playerName, health, gold, roomsExplored):
     print("4. Save Game")
     print("5. Quit Game")
 
+def fightMonster(health, gold, roomsExplored):
+    monsterRoll = random.randint(1, 3)
+    if monsterRoll == 1:
+        monsterName = "Goblin"
+        monsterHealth = 20
+        minDamage = 3
+        maxDamage = 8
+    elif monsterRoll == 2:
+        monsterName = "Skeleton"
+        monsterHealth = 30
+        minDamage = 5
+        maxDamage = 10
+    else:
+        monsterName = "Orc"
+        monsterHealth = 40
+        minDamage = 7
+        maxDamage = 12
+
+    print(f"A wild {monsterName} appears! (Health: {monsterHealth})")
+
+    while monsterHealth > 0 and health > 0:
+        print()
+        print(f"Your Health: {health} | {monsterName} Health: {monsterHealth}")
+        print("1. Attack")
+        print("2. Run Away")
+        try:
+            choice = int(input("Enter your choice: "))
+            if choice == 1:
+                playerDamage = random.randint(8, 15)
+                monsterHealth -= playerDamage
+                if monsterHealth < 0:
+                    monsterHealth = 0
+                print(f"You attack the {monsterName} for {playerDamage} damage!")
+
+                if monsterHealth == 0:
+                    print(f"You defeated the {monsterName}!")
+                    gold += 10
+                    roomsExplored += 1
+                    print("You found 10 gold on the monster!")
+                    print(f"Total Gold: {gold}")
+                    break
+
+                monsterDamage = random.randint(minDamage, maxDamage)
+                health -= monsterDamage
+                if health < 0:
+                    health = 0
+                print(f"The {monsterName} attacks you for {monsterDamage} damage!")
+
+            elif choice == 2:
+                escapeRoll = random.randint(1, 2)
+                if escapeRoll == 1:
+                    print("You successfully escaped!")
+                    roomsExplored += 1
+                    break
+                else:
+                    print("You failed to escape!")
+                    monsterDamage = random.randint(minDamage, maxDamage)
+                    health -= monsterDamage
+                    if health < 0:
+                        health = 0
+                    print(f"The {monsterName} attacks you for {monsterDamage} damage!")
+            else:
+                print("Invalid choice. Please enter 1 or 2.")
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+    if health == 0:
+        print()
+        print("======================================")
+        print("              GAME OVER               ")
+        print("======================================")
+        print("You were defeated in the dungeon!")
+        print(f"Rooms Explored: {roomsExplored}")
+        print(f"Total Gold: {gold}")
+
+    return health, gold, roomsExplored
+
+
 def exploreRoom(health, gold, roomsExplored, inventory):
     print()
     print("You enter the next room...")
     encounter = random.randint(1, 10)
 
     if encounter <= 4:
-        print("A monster appears in the shadows! (Combat coming soon)") #Combat###
-        roomsExplored += 1
+        health, gold, roomsExplored = fightMonster(health, gold, roomsExplored)        
         
     elif encounter <= 7:
         foundGold = random.randint(10, 30)
@@ -66,6 +143,9 @@ def loadGame():
 
 def playGame(playerName, health, gold, roomsExplored, inventory):
     while True:
+        if health <= 0:
+            break
+        
         if roomsExplored >= 10 and health > 0:
             print()
             print("======================================")
