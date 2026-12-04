@@ -1,0 +1,88 @@
+import pickle
+import random
+
+SAVE_FILE = "dungeon_save.dat"
+
+def showStartingMenu():
+    print("===== DUNGEON EXPLORER =====")
+    print("1. New Game")
+    print("2. Load Game")
+    print("3. Exit")
+
+def showMainMenu(playerName, health, gold, roomsExplored):
+    print()
+    print("===== MAIN MENU =====")
+    print(f"Player: {playerName}")
+    print(f"Health: {health}")
+    print(f"Gold: {gold}")
+    print(f"Rooms Explored: {roomsExplored} / 10")
+    print("1. Explore Next Room")
+    print("2. View Inventory")
+    print("3. Use Healing Potion")
+    print("4. Save Game")
+    print("5. Quit Game")
+
+def exploreRoom(health, gold, roomsExplored, inventory):
+    pass
+
+def viewInventory(inventory):
+    pass
+
+def useHealingPotion(health, inventory):
+    pass
+
+def saveGame(playerName, health, gold, roomsExplored, inventory):
+    pass
+
+def loadGame():
+    pass
+
+def playGame(playerName, health, gold, roomsExplored, inventory):
+    while True:
+        showMainMenu(playerName, health, gold, roomsExplored)
+        try:
+            choice = int(input("Enter your choice: "))
+            if choice == 1:
+                print("Exploring next room... (Feature coming soon)")
+            elif choice == 2:
+                print("Viewing inventory... (Feature coming soon)")
+            elif choice == 3:
+                print("Using healing potion... (Feature coming soon)")
+            elif choice == 4:
+                print("Saving game... (Feature coming soon)")
+            elif choice == 5:
+                print("Quitting current game...")
+                break
+            else:
+                print("Invalid choice. Please enter a number from 1 to 5.")
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+def main():
+    while True:
+        showStartingMenu()
+        try:
+            choice = int(input("Enter your choice: "))
+            if choice == 1:
+                print()
+                playerName = input("Enter your name: ")
+                health = 100
+                gold = 0
+                roomsExplored = 0
+                inventory = []
+                print(f"Welcome to Dungeon Explorer, {playerName}!")
+                print("You must survive 10 rooms to escape!")
+                playGame(playerName, health, gold, roomsExplored, inventory)
+            elif choice == 2:
+                print("Loading saved game... (Feature coming soon)")
+            elif choice == 3:
+                print("Thanks for playing Dungeon Explorer! Goodbye!")
+                break
+            else:
+                print("Invalid choice. Please enter a number from 1 to 3.")
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+        print()
+
+if __name__ == "__main__":
+    main()
