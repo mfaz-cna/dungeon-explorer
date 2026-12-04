@@ -90,9 +90,9 @@ def fightMonster(health, gold, roomsExplored):
 
     if health == 0:
         print()
-        print("======================================")
-        print("              GAME OVER               ")
-        print("======================================")
+        print("====================================")
+        print("             GAME OVER              ")
+        print("====================================")
         print("You were defeated in the dungeon!")
         print(f"Rooms Explored: {roomsExplored}")
         print(f"Total Gold: {gold}")
@@ -130,10 +130,30 @@ def exploreRoom(health, gold, roomsExplored, inventory):
     return health, gold, roomsExplored
 
 def viewInventory(inventory):
-    pass
+    print()
+    print("===== INVENTORY =====")
+    if len(inventory) == 0:
+        print("Your inventory is empty.")
+    else:
+        for i in range(len(inventory)):
+            print(f"{i + 1}. {inventory[i]}")
 
 def useHealingPotion(health, inventory):
-    pass
+    print()
+    if "Healing Potion" not in inventory:
+        print("You do not have any Healing Potions!")
+    elif health >= 100:
+        print("Your health is already full (100)!")
+    else:
+        inventory.remove("Healing Potion")
+        oldHealth = health
+        health += 25
+        if health > 100:
+            health = 100
+        healed = health - oldHealth
+        print(f"You drink a Healing Potion and restore {healed} health!")
+        print(f"Current Health: {health}")
+    return health
 
 def saveGame(playerName, health, gold, roomsExplored, inventory):
     pass
@@ -165,10 +185,10 @@ def playGame(playerName, health, gold, roomsExplored, inventory):
                 health, gold, roomsExplored = exploreRoom(health, gold, roomsExplored, inventory)
                 
             elif choice == 2:
-                print("Viewing inventory... (Feature coming soon)") ####
+                viewInventory(inventory)
                 
             elif choice == 3:
-                print("Using healing potion... (Feature coming soon)") ####
+                health = useHealingPotion(health, inventory)
                 
             elif choice == 4:
                 print("Saving game... (Feature coming soon)") ####
