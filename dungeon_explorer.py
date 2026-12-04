@@ -23,7 +23,34 @@ def showMainMenu(playerName, health, gold, roomsExplored):
     print("5. Quit Game")
 
 def exploreRoom(health, gold, roomsExplored, inventory):
-    pass
+    print()
+    print("You enter the next room...")
+    encounter = random.randint(1, 10)
+
+    if encounter <= 4:
+        print("A monster appears in the shadows! (Combat coming soon)") #Combat###
+        roomsExplored += 1
+        
+    elif encounter <= 7:
+        foundGold = random.randint(10, 30)
+        gold += foundGold
+        print("You discovered a treasure chest!")
+        print(f"You found {foundGold} gold!")
+        print(f"Total Gold: {gold}")
+        roomsExplored += 1
+        
+    elif encounter <= 9:
+        inventory.append("Healing Potion")
+        print("You discovered a Healing Potion!")              
+        print("The potion has been added to your inventory.")
+        roomsExplored += 1
+        
+    else:
+        print("You enter a dark, empty room.")
+        print("There is nothing here.")
+        roomsExplored += 1
+
+    return health, gold, roomsExplored
 
 def viewInventory(inventory):
     pass
@@ -39,22 +66,40 @@ def loadGame():
 
 def playGame(playerName, health, gold, roomsExplored, inventory):
     while True:
+        if roomsExplored >= 10 and health > 0:
+            print()
+            print("======================================")
+            print("           CONGRATULATIONS!           ")
+            print("======================================")
+            print(f"{playerName} has escaped the dungeon!")
+            print(f"Rooms Explored: {roomsExplored}")
+            print(f"Remaining Health: {health}")
+            print(f"Total Gold: {gold}")
+            print("You Win!")
+            break
+        
         showMainMenu(playerName, health, gold, roomsExplored)
         try:
             choice = int(input("Enter your choice: "))
             if choice == 1:
-                print("Exploring next room... (Feature coming soon)")
+                health, gold, roomsExplored = exploreRoom(health, gold, roomsExplored, inventory)
+                
             elif choice == 2:
-                print("Viewing inventory... (Feature coming soon)")
+                print("Viewing inventory... (Feature coming soon)") ####
+                
             elif choice == 3:
-                print("Using healing potion... (Feature coming soon)")
+                print("Using healing potion... (Feature coming soon)") ####
+                
             elif choice == 4:
-                print("Saving game... (Feature coming soon)")
+                print("Saving game... (Feature coming soon)") ####
+                
             elif choice == 5:
                 print("Quitting current game...")
                 break
+            
             else:
                 print("Invalid choice. Please enter a number from 1 to 5.")
+
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
@@ -73,13 +118,17 @@ def main():
                 print(f"Welcome to Dungeon Explorer, {playerName}!")
                 print("You must survive 10 rooms to escape!")
                 playGame(playerName, health, gold, roomsExplored, inventory)
+                
             elif choice == 2:
-                print("Loading saved game... (Feature coming soon)")
+                print("Loading saved game... (Feature coming soon)")  ####
+                
             elif choice == 3:
                 print("Thanks for playing Dungeon Explorer! Goodbye!")
                 break
+            
             else:
                 print("Invalid choice. Please enter a number from 1 to 3.")
+                
         except ValueError:
             print("Invalid input. Please enter a valid number.")
         print()
