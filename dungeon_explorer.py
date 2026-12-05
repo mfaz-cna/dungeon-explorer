@@ -92,6 +92,7 @@ def fightMonster(health, gold, roomsExplored):
         print()
         print("====================================")
         print("             GAME OVER              ")
+        print("          (╯°□°)╯︵ ┻━┻            ")
         print("====================================")
         print("You were defeated in the dungeon!")
         print(f"Rooms Explored: {roomsExplored}")
@@ -156,10 +157,24 @@ def useHealingPotion(health, inventory):
     return health
 
 def saveGame(playerName, health, gold, roomsExplored, inventory):
-    pass
+    gameData = [playerName, health, gold, roomsExplored, inventory]
+    with open(SAVE_FILE, "wb") as file:
+        pickle.dump(gameData, file)
+    print()
+    print("Game saved successfully!")
+
 
 def loadGame():
-    pass
+    try:
+        with open(SAVE_FILE, "rb") as file:
+            gameData = pickle.load(file)
+        print()
+        print("Game loaded successfully!")
+        return gameData
+    except FileNotFoundError:
+        print()
+        print("No saved game found.")
+        return []
 
 def playGame(playerName, health, gold, roomsExplored, inventory):
     while True:
@@ -168,9 +183,10 @@ def playGame(playerName, health, gold, roomsExplored, inventory):
         
         if roomsExplored >= 10 and health > 0:
             print()
-            print("======================================")
-            print("           CONGRATULATIONS!           ")
-            print("======================================")
+            print("=======================================")
+            print("            CONGRATULATIONS!           ")
+            print("v('-')v (>'-')> ( ^-^ ) <('-'<) ^('-')^")
+            print("=======================================")
             print(f"{playerName} has escaped the dungeon!")
             print(f"Rooms Explored: {roomsExplored}")
             print(f"Remaining Health: {health}")
@@ -191,7 +207,7 @@ def playGame(playerName, health, gold, roomsExplored, inventory):
                 health = useHealingPotion(health, inventory)
                 
             elif choice == 4:
-                print("Saving game... (Feature coming soon)") ####
+                saveGame(playerName, health, gold, roomsExplored, inventory)
                 
             elif choice == 5:
                 print("Quitting current game...")
@@ -220,7 +236,11 @@ def main():
                 playGame(playerName, health, gold, roomsExplored, inventory)
                 
             elif choice == 2:
-                print("Loading saved game... (Feature coming soon)")  ####
+                gameData = loadGame()
+                if len(gameData) > 0:
+                    playerName, health, gold, roomsExplored, inventory = gameData
+                    print(f"Welcome back, {playerName}!")
+                    playGame(playerName, health, gold, roomsExplored, inventory)
                 
             elif choice == 3:
                 print("Thanks for playing Dungeon Explorer! Goodbye!")
